@@ -13231,6 +13231,33 @@ U.dunia(()=>{try{
   L.push([43*T,26,{k:'r13',s:'umbul',x:30*T,y:40*T+2,w:16*T}]);for(const f of BUNGA)L.push([f[1],26,{k:'r13',s:'bunga',f}]);L.push([46*T,26,{k:'r13',s:'umbul',x:57*T,y:46*T+6,w:16*T}]);return L})}catch(e){console.error('ramai13',e)}});
 }
 
+/* ===== usulan16: penataan jalan desa (putaran 16). Hanya rumput yang dijadikan jalan atau bunga; tidak ada benda padat baru, jadi tidak ada jalur yang tertutup ===== */
+{
+UI11.dunia(()=>{try{
+const ubah=[],G0=0,FL0=1,PT0=2,HIL0=19;
+const bisa=(x,y)=>inb(x,y)&&!ob[I(x,y)]&&(gr[I(x,y)]===G0||gr[I(x,y)]===FL0);
+const jalan=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(bisa(x,y)){gr[I(x,y)]=PT0;ubah.push([x,y])}};
+const bunga=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(inb(x,y)&&!ob[I(x,y)]&&gr[I(x,y)]===G0){gr[I(x,y)]=FL0;ubah.push([x,y])}};
+/* 1. Perlintasan Desa tersambung ke jalan tepi danau */
+jalan(22,29,24,33);
+/* 2. jalan setapak ke pintu Perpustakaan */
+jalan(31,29,32,30);jalan(31,31,39,31);
+/* 3. jalan pendek dari pintu tiap Rumah Warga Seberang ke jalan raya */
+for(const x of [57,64,71,79,86,93])jalan(x,43,x,43);
+/* 4. halaman Pasar Kaget */
+jalan(30,42,46,43);
+/* 5. jalan ke Kolam Seberang */
+jalan(44,46,45,51);
+/* 6. petak bunga di lahan kosong Desa Seberang */
+bunga(27,49,29,50);bunga(36,48,38,49);bunga(32,54,34,55);
+/* gambar ulang hanya petak yang berubah dan tetangga tanpa benda */
+const sudah=new Set();const ulang=(x,y)=>{const k=x+','+y;if(sudah.has(k)||!inb(x,y)||ob[I(x,y)])return;const g_=gr[I(x,y)];if(![G0,FL0,PT0,HIL0].includes(g_))return;sudah.add(k);try{dGround(x,y)}catch(_){}};
+for(const [x,y] of ubah)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)ulang(x+dx,y+dy);
+try{const m=miniBase.getContext('2d');for(const [x,y] of ubah){m.fillStyle=gr[I(x,y)]===PT0?'#d6ae74':'#5aa646';m.fillRect(x*2,y*2,2,2)}}catch(_){}
+window.USULAN16={ubah:ubah.length};
+}catch(e){console.warn('usulan16',e)}});
+}
+
 /* ===== mm11: kerja Minimarket 24 Jam versi lengkap: kasir scan barang dan kembalian, isi rak, pel lantai, mesin es krim ===== */
 {
 const mn=SC.mini;if(!mn)console.warn('mm11: scene mini tidak ada');else{
