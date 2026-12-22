@@ -13212,7 +13212,7 @@ const PASAR=[[31,41,'ES DOGER','#ff83ad',(c,X,Y)=>{for(let i=0;i<3;i++){R(c,X+12
  [35,41,'JAGUNG','#ffcf4a',(c,X,Y,t)=>{R(c,X+10,Y-6,28,5,'#3a3a40');for(let i=0;i<4;i++){R(c,X+12+i*6,Y-10,4,8,'#ffd84a');R(c,X+12+i*6,Y-10,4,2,'#8a5a2e')}if(((t*2)|0)%2)R(c,X+20,Y-18,2,6,'rgba(255,255,255,.4)')}],
  [39,41,'BALON','#3d8bd4',(c,X,Y,t)=>{for(let i=0;i<5;i++){const bx=X+10+i*6,by=Y-30+Math.sin(t*2+i)*2;R(c,bx,by,6,7,['#e8402a','#ffcf4a','#3d8bd4','#6cc35a','#ff83ad'][i]);R(c,bx+3,by+7,1,20,'#fff')}}],
  [43,41,'GORENGAN','#e8a23a',(c,X,Y)=>{R(c,X+10,Y-8,26,6,'#8a8a90');for(let i=0;i<6;i++)R(c,X+11+i*4,Y-11,4,3,'#d89a4a')}]];
-const BUNGA=[];for(let i=0;i<60;i++){const x=(77+((i*37)%21))*T+((i*13)%16),y=(47+((i*23)%10))*T+((i*7)%16);if(Math.abs(x/T-86.5)<1.6)continue;BUNGA.push([x,y,['#ff83ad','#ffd84a','#e8402a','#fff6e8','#9a5ad4'][i%5]])}
+const BUNGA=[];for(let i=0;i<60;i++){const x=(77+((i*37)%21))*T+((i*13)%16),y=(47+((i*23)%10))*T+((i*7)%16);if(Math.abs(x/T-86.5)<1.6)continue;if(x>=73.5*T&&x<81.5*T&&y>=45.5*T&&y<52.5*T)continue;if(x>=87.5*T&&x<98.5*T&&y>=49.5*T&&y<54.5*T)continue;BUNGA.push([x,y,['#ff83ad','#ffd84a','#e8402a','#fff6e8','#9a5ad4'][i%5]])}
 for(let i=0;i<24;i++){const x=(57+((i*5)%16))*T+8,y=(47+((i*3)%3))*T+4;if(Math.abs(x/T-64.5)<1.5)continue;BUNGA.push([x,y,['#ff83ad','#ffd84a','#e8402a'][i%3]])}
 const BELI=[['Es doger',3,6,'Segar! Energi +6'],['Jagung bakar',4,8,'Manis dan gurih. Energi +8'],['Balon',2,0,'Kamu dapat balon warna-warni!'],['Gorengan',2,5,'Renyah! Energi +5']];
 U.dunia(()=>{try{
@@ -13280,7 +13280,7 @@ UI11.dunia(()=>{try{
  /* 3. bekas Kincir Angin (x25-29, y31-33): bunga dan bangku */
  for(let y=31;y<=33;y++)for(let x=25;x<=29;x++)if(!ob[I(x,y)]||ob[I(x,y)]===HOU)set(x,y,(x+y)%2?FL:G,0);set(27,33,null,BE);lukis(25,31,29,33);
  /* 4. Panggung di sisi timur Taman Seberang, lantai batu penonton di depannya */
- hapusPohon(73,46,81,51);
+ hapusPohon(74,46,81,51);
  for(let y=46;y<=51;y++)for(let x=74;x<=80;x++)set(x,y,G,0);
  for(let y=48;y<=49;y++)for(let x=75;x<=79;x++)set(x,y,STG,0);
  for(let x=75;x<=79;x++)set(x,47,null,BKD);set(75,48,null,SPK);set(79,48,null,SPK);
